@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Screen time calculator: hours a year, and what they would buy in chess</title>
+<meta name="description" content="Enter your daily screen time and see it as hours and days a year, and as the number of chess puzzles that time would hold.">
+<link rel="canonical" href="https://chessscroll.com/screen-time-calculator">
+<meta name="theme-color" content="#0A0908">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:title" content="Screen time calculator: hours a year, and what they would buy in chess">
+<meta property="og:description" content="Enter your daily screen time and see it as hours and days a year, and as the number of chess puzzles that time would hold.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chessscroll.com/screen-time-calculator">
+<meta name="apple-itunes-app" content="app-id=6789703834">
+<link rel="preload" href="assets/fonts/InstrumentSerif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find my daily screen time on iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Open Settings, then Screen Time, then See All App & Website Activity. The daily average for the week is at the top."}}, {"@type": "Question", "name": "How many hours a year is 4 hours of screen time a day?", "acceptedAnswer": {"@type": "Answer", "text": "Four hours a day is 1,460 hours a year, which is about 61 full days."}}, {"@type": "Question", "name": "How is the puzzle number worked out?", "acceptedAnswer": {"@type": "Answer", "text": "At one minute a puzzle, which is a fair pace for a rated tactic at your level. It is an illustration of scale."}}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap doc-wrap top-in">
+    <a class="logo" href="/"><img src="/assets/icon-112.png" alt="" width="28" height="28">Chess<span>Scroll</span></a>
+    <nav class="top-nav"><a class="top-link" href="/guides">Guides</a><a class="btn" href="https://apps.apple.com/app/apple-store/id6789703834?pt=128596498&ct=site_screen_time_calculator&mt=8">Get the app</a></nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap doc-wrap">
+    <p class="over">Tool</p>
+    <h1>Screen time calculator</h1>
+
+    <div class="prose">
+      <p class="lead">Enter the time you spend on your phone each day. The calculator turns it into hours and full days a year, and into the number of chess puzzles that time would hold at one minute a puzzle.</p>
+
+
+
+      <form class="calc" onsubmit="return false">
+        <label>Hours a day <input id="ch" type="number" min="0" max="24" step="1" value="4" inputmode="numeric"></label>
+        <label>Minutes <input id="cm" type="number" min="0" max="59" step="1" value="30" inputmode="numeric"></label>
+      </form>
+      <p class="calc-out" id="co" aria-live="polite"></p>
+      <script>
+      (function(){var h=document.getElementById('ch'),m=document.getElementById('cm'),o=document.getElementById('co');
+      function f(n){return Math.round(n).toLocaleString('en-US')}
+      function r(){var d=(+h.value||0)*60+(+m.value||0);var y=d*365/60;
+        o.innerHTML='<strong>'+f(y)+' hours a year.</strong> That is '+f(y/24)+' full days, or '+f(y/16)+' days of waking time. At one minute a puzzle it would hold '+f(d*365)+' chess puzzles.';}
+      h.oninput=m.oninput=r;r();})();
+      </script>
+
+      <h2>Questions</h2>
+
+      <p><strong>How do I find my daily screen time on iPhone?</strong> Open Settings, then Screen Time, then See All App & Website Activity. The daily average for the week is at the top.</p>
+      <p><strong>How many hours a year is 4 hours of screen time a day?</strong> Four hours a day is 1,460 hours a year, which is about 61 full days.</p>
+      <p><strong>How is the puzzle number worked out?</strong> At one minute a puzzle, which is a fair pace for a rated tactic at your level. It is an illustration of scale.</p>
+
+      <h2>Read next</h2>
+      <ul>
+        <li><a href="/ignore-limit-screen-time">Why Screen Time limits stop working</a></li>
+        <li><a href="/chess-puzzles-per-day">How many chess puzzles should you solve a day?</a></li>
+        <li><a href="/how-it-works">How ChessScroll works</a></li>
+      </ul>
+
+      <p><a href="https://apps.apple.com/us/app/id6789703834">ChessScroll on the App Store</a></p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap doc-wrap foot-in">
+    <a class="logo small" href="/"><img src="/assets/icon-112.png" alt="" width="22" height="22">Chess<span>Scroll</span></a>
+    <nav class="foot-nav">
+      <a href="/guides">Guides</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/support">Support</a>
+    </nav>
+    <p class="foot-fine">
+      Puzzles in the app come from the Lichess open database (CC0); pieces by
+      Colin M. L. Burnett (CC BY-SA 3.0). Other apps' names belong to their makers.
+      <span class="nb">© 2026 ChessScroll</span>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

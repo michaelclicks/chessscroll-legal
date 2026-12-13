@@ -1,41 +1,201 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ChessScroll — Earn Your Scroll</title>
-  <meta name="description" content="ChessScroll seals your distracting apps behind a chess puzzle at your level. Solve it and you earn minutes of scroll.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChessScroll: Your feed costs one move</title>
+<meta name="description" content="ChessScroll seals the apps that eat your evenings behind a chess puzzle at your level. Solve it and the minutes are yours. Your rating climbs while your screen time falls.">
+<meta name="theme-color" content="#0A0908">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:title" content="ChessScroll: Your feed costs one move">
+<meta property="og:description" content="Seal the apps that eat your evenings behind a chess puzzle at your level. Solve it, earn your minutes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chessscroll.com/">
+<link rel="preload" href="assets/fonts/InstrumentSerif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://chessscroll.com/">
+<meta name="apple-itunes-app" content="app-id=6789703834">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "ChessScroll", "operatingSystem": "iOS", "applicationCategory": "ProductivityApplication", "description": "ChessScroll locks the apps you choose on your iPhone until you solve a chess puzzle at your level. Each solve pays minutes of use.", "url": "https://chessscroll.com/", "installUrl": "https://apps.apple.com/app/id6789703834", "offers": [{"@type": "Offer", "price": "39.99", "priceCurrency": "USD", "description": "Yearly, after a 7-day trial"}, {"@type": "Offer", "price": "7.99", "priceCurrency": "USD", "description": "Monthly"}]}</script>
+<meta property="og:image" content="https://chessscroll.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-  <div class="wrap">
-    <header class="site">
-      <a href="/"><span class="wordmark"><span class="chess">Chess</span><span class="scroll">Scroll</span></span></a>
-    </header>
 
-    <p class="tagline">Your feed costs a move now.</p>
-
-    <p class="sub">ChessScroll seals the apps that eat your evenings — Instagram, TikTok,
-      YouTube, whichever you choose — behind a chess puzzle at your level. Solve it and you
-      earn minutes of scroll. Fail it and the position waits.</p>
-
-    <p class="deal">1 puzzle = minutes of scroll. <span class="n">You set the exchange rate.</span></p>
-
-    <p>Every reach for your phone becomes one tactic: twenty to forty seconds, served at your
-      rating, and a real fight. Your puzzle rating climbs. Your screen
-      time falls. Everything else is supporting cast.</p>
-
-    <p><strong><a href="https://apps.apple.com/app/id6789703834">Download on the App Store</a></strong></p>
-
-    <footer>
-      © 2026 ChessScroll ·
-      <a href="privacy.html">Privacy</a> ·
-      <a href="terms.html">Terms</a> ·
-      <a href="support.html">Support</a>
-    </footer>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#"><img src="/assets/icon-112.png" alt="" width="28" height="28">Chess<span>Scroll</span></a>
+    <nav class="top-nav"><a class="top-link" href="/guides">Guides</a><a class="btn" href="#get">Get the app</a></nav>
   </div>
+</header>
+
+<main>
+
+<!-- ══════════════════════════  1 · THE APP  ══════════════════════════ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+
+    <div class="hero-copy">
+      <p class="pill">iPhone · 13,800+ rated puzzles · works offline</p>
+      <h1>Your feed<br>costs one move.</h1>
+      <p class="body lead">ChessScroll seals the apps that eat your evenings behind a chess puzzle at your level. Solve it and the minutes are yours. Your rating climbs while your screen time falls.</p>
+
+      <div class="cta">
+        <a class="appstore" href="https://apps.apple.com/app/id6789703834">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.6.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3.1.7 2.1-1.1 2.8-2.2c.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.4-1-2.4-3.9ZM14.5 5.4c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.9 1.1.1 2.2-.6 2.8-1.4Z" fill="currentColor"/></svg>
+          <span class="as-txt"><i>Download on the</i><b>App Store</b></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-demo">
+      <figure class="shotframe">
+        <div class="phone">
+          <video class="shot" poster="assets/poster.jpg" autoplay muted loop playsinline
+                 preload="auto" disablepictureinpicture
+                 aria-label="ChessScroll: a locked app, a mate in two solved, and three minutes minted">
+            <source src="assets/solve.mp4" type="video/mp4">
+          </video>
+          <img class="phone-frame" src="assets/frame.png" alt="" aria-hidden="true">
+        </div>
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════  2 · STEPS  ═══════════════════════════ -->
+<section class="steps-band">
+  <div class="wrap">
+    <ol class="steps">
+      <li><span class="n">1</span><div><h3>Seal</h3><p>Pick the apps that eat you. Apple's Screen Time holds the door, and your choices never leave the phone.</p></div></li>
+      <li><span class="n">2</span><div><h3>Solve</h3><p>Reaching for a sealed app deals a rated position instead of the feed. Twenty to forty seconds, pitched at your rating.</p></div></li>
+      <li><span class="n">3</span><div><h3>Scroll</h3><p>A clean solve mints your minutes and the clock runs. When it flags, the board is back.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═════════════════════  3 · THE IMMORTALS (theme)  ═════════════════ -->
+<section class="gallery">
+  <div class="wrap">
+    <p class="over">Why a move is worth something</p>
+    <h2 class="display">Chess remembers people<br>for a single move.</h2>
+    <p class="body">Four centuries of players, and the ones we can still name are the ones who found one move nobody expected. Meanwhile the world spends <b>4 hours 37 minutes</b> a day on a phone: <b>1,686 hours</b> a year, mastery volume, and nothing ever asked in exchange for it.</p>
+
+    <div class="rail">
+      <figure class="mount" data-game="fischer">
+        <div class="board" aria-hidden="true"></div>
+        <figcaption class="plate"><span class="plate-move"></span><span class="plate-title"></span><span class="plate-sub"></span></figcaption>
+      </figure>
+      <figure class="mount" data-game="morphy">
+        <div class="board" aria-hidden="true"></div>
+        <figcaption class="plate"><span class="plate-move"></span><span class="plate-title"></span><span class="plate-sub"></span></figcaption>
+      </figure>
+      <figure class="mount" data-game="immortal">
+        <div class="board" aria-hidden="true"></div>
+        <figcaption class="plate"><span class="plate-move"></span><span class="plate-title"></span><span class="plate-sub"></span></figcaption>
+      </figure>
+      <figure class="mount" data-game="tal">
+        <div class="board" aria-hidden="true"></div>
+        <figcaption class="plate"><span class="plate-move"></span><span class="plate-title"></span><span class="plate-sub"></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════  4 · THE SCOREBOARD  ═════════════════════ -->
+<section class="product">
+  <div class="wrap prod-grid">
+    <div class="prod-copy">
+      <p class="over">Your position</p>
+      <h2 class="display">Yours won't be<br>Fischer's.</h2>
+      <p class="body">It'll be at your level. ChessScroll deals you a position from a real game, rated by the thousands of players who tried it, and deals it at your rating. Miss one and the next comes a little easier; win and it climbs back. The number you build is earned. Nearly fourteen thousand of them, from 400 to 2700, so the deck never runs out under you as you climb.</p>
+      <p class="body">Every other blocker gives you one number to feel bad about. Here the falling number has a rising one tied to it: a real rating, built in the minutes you used to lose. No infinite puzzle feed, no guilt notifications. Sessions end by design.</p>
+    </div>
+    <div class="prod-shot">
+      <div class="phone still">
+        <img class="shot" src="assets/shots/home-screen.jpg" alt="ChessScroll home screen: the clock, the next board, and a puzzle rating of 1230 climbing" loading="lazy" width="603" height="1311">
+        <img class="phone-frame" src="assets/frame.png" alt="" aria-hidden="true" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════  4b · THE CLIMB  ═════════════════════ -->
+<section class="product climb">
+  <div class="wrap prod-grid flip">
+    <div class="prod-shot">
+      <div class="phone still">
+        <img class="shot" src="assets/shots/climb-screen.jpg" alt="ChessScroll's Climb: a road of stones through Paul Morphy's chapter, two laid and the third one solve from done" loading="lazy" width="603" height="1311">
+        <img class="phone-frame" src="assets/frame.png" alt="" aria-hidden="true" loading="lazy">
+      </div>
+    </div>
+    <div class="prod-copy">
+      <p class="over">The Climb</p>
+      <h2 class="display">Fourteen masters,<br>one road.</h2>
+      <p class="body">Every six solves lay a stone. The stones run through fourteen chapters, Morphy first and Kasparov last, and each stone you lay turns up a page of that master's life.</p>
+      <p class="body">Twice in a chapter the road stops at one of his own games. The position is set as he had it, and the move he found is yours to find. Find it and his card goes into your album.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════  5 · GET IT  ═══════════════════════════ -->
+<section class="get" id="get">
+  <div class="wrap">
+    <blockquote class="quote">
+      <p>“I don't believe in psychology.<br>I believe in good moves.”</p>
+      <cite>Bobby Fischer, <i>The New York Times</i>, 4 July 1972</cite>
+    </blockquote>
+
+    <h2 class="display centered">Earn your scroll.</h2>
+
+
+    <div class="cta centered">
+      <a class="appstore big" href="https://apps.apple.com/app/id6789703834">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.6.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3.1.7 2.1-1.1 2.8-2.2c.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.4-1-2.4-3.9ZM14.5 5.4c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.9 1.1.1 2.2-.6 2.8-1.4Z" fill="currentColor"/></svg>
+        <span class="as-txt"><i>Download on the</i><b>App Store</b></span>
+      </a>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary>I don't really play chess.</summary>
+        <p>Then you're exactly who this is for. Setup asks two quick questions to place you, and the deck starts at 400. Every position after that is dealt at your level, and when you miss one, the next comes easier. Beginners are the design centre, not an afterthought.</p>
+      </details>
+      <details>
+        <summary>Can't I just delete it and scroll anyway?</summary>
+        <p>Yes. No app can lock you out of your own phone, and we wouldn't want that power. It's a toll booth, not a prison. It works because reaching for the feed now costs a move.</p>
+      </details>
+      <details>
+        <summary>Which apps can I seal?</summary>
+        <p>Any app, or whole categories: social, entertainment, whatever eats your evening. Change your mind whenever you like.</p>
+      </details>
+      <details>
+        <summary>What do you collect?</summary>
+        <p>Your app choices and screen-time figures never leave the phone. Apple's Screen Time framework enforces that by design, not by our promise. No account, and it works offline.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo small" href="#"><img src="/assets/icon-112.png" alt="" width="22" height="22">Chess<span>Scroll</span></a>
+    <nav class="foot-nav">
+      <a href="/guides">Guides</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/support">Support</a>
+    </nav>
+    <p class="foot-fine">
+      Historical games reproduced from their published scores. Puzzles in the app come from the Lichess open database (CC0); pieces by Colin M. L. Burnett (CC BY-SA 3.0). Screen-time figure: global daily average, 2026. <span class="nb">© 2026 ChessScroll</span>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
 </body>
 </html>

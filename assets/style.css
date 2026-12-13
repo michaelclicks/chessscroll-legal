@@ -1,0 +1,393 @@
+/* ChessScroll — The Immortals.
+   A dark room hung with framed positions. Display type is an editorial
+   serif because nothing else in this category looks like a museum; the
+   boards are walnut because history should not wear the app's colours. */
+
+@font-face{
+  font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;
+  src:url(fonts/InstrumentSerif.woff2) format("woff2");
+}
+@font-face{
+  font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(fonts/Inter-var.woff2) format("woff2");
+}
+
+:root{
+  --bg:#0A0908;
+  --mat:#111010;              /* the mount board behind a framed position */
+  --panel:rgba(255,255,255,.035);
+  --line:rgba(240,232,220,.11);
+  --line-soft:rgba(240,232,220,.07);
+
+  --ink:#F4F0E9;
+  --muted:#9B938A;
+  --faint:#6B635A;
+
+  --coral:#FF7B4D;
+  --gold:#C9A227;
+
+  --sq-l:#F0D9B5;             /* walnut — history */
+  --sq-d:#B58863;
+  --sq-hl:rgba(201,162,39,.55);
+  --gr-l:#E6E4C8;             /* tournament green — the app's own board */
+  --gr-d:#6F9752;
+  --gr-hl:rgba(231,181,117,.62);
+
+  --wrap:1200px;
+  --gut:clamp(22px,5vw,48px);
+  --pad:clamp(84px,10vw,150px);
+
+  --serif:"Instrument Serif",ui-serif,Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  font-feature-settings:"cv11","ss01";overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+p{margin:0}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:6px}
+
+h1,h2,h3{margin:0}
+h1,.display{
+  font-family:var(--serif);font-weight:400;letter-spacing:-.012em;line-height:1.02;
+  color:var(--ink)
+}
+h1{font-size:clamp(46px,6.6vw,92px)}
+.display{font-size:clamp(34px,4.6vw,64px)}
+.over{
+  font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--faint)
+}
+.body{margin-top:22px;font-size:clamp(16px,1.75vw,18px);color:var(--muted);line-height:1.68;max-width:52ch}
+.body b{color:var(--ink);font-weight:600}
+.body.lead{max-width:46ch}
+.centered{text-align:center;margin-left:auto;margin-right:auto}
+.rule{border:0;border-top:1px solid var(--line-soft);margin:30px 0 0;max-width:46ch;margin-left:0}
+
+/* ─────────────────────────────  header  ───────────────────────────── */
+.top{position:absolute;top:0;left:0;right:0;z-index:10;padding:24px 0}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--coral)}
+.logo.small{font-size:17px}
+.btn{
+  text-decoration:none;font-size:14px;font-weight:600;letter-spacing:-.01em;
+  padding:10px 20px;border-radius:999px;color:var(--bg);background:var(--ink);
+  transition:.2s;white-space:nowrap
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(244,240,233,.16)}
+
+/* ──────────────────────────────  hero  ────────────────────────────── */
+.hero{position:relative;padding:clamp(118px,15vh,168px) 0 var(--pad);overflow:hidden}
+.hero::before{
+  content:"";position:absolute;right:-8%;top:-6%;width:min(880px,88vw);height:min(880px,88vw);
+  pointer-events:none;
+  background:radial-gradient(circle,rgba(201,162,39,.10) 0%,rgba(255,123,77,.05) 40%,transparent 68%);
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr;gap:clamp(48px,6vw,80px);align-items:center}
+@media(min-width:980px){.hero-grid{grid-template-columns:1.02fr .98fr}}
+.hero-grid>*{min-width:0}
+h1{margin-top:18px}
+.hero .body{margin-top:24px}
+
+.pill{
+  display:inline-flex;align-items:center;font-size:13px;font-weight:500;color:var(--muted);
+  background:rgba(255,255,255,.04);border:1px solid var(--line-soft);
+  padding:8px 16px;border-radius:999px
+}
+.cta{margin-top:34px}
+.cta.centered{margin-top:34px;display:flex;flex-direction:column;align-items:center}
+.steps-band{padding:0 0 var(--pad)}
+.steps-band .steps{margin-top:0;grid-template-columns:1fr}
+@media(min-width:820px){.steps-band .steps{grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,40px)}
+  .steps-band .steps li{border-top:1px solid var(--line-soft);border-bottom:0!important;padding:22px 0 0}}
+.appstore{
+  display:inline-flex;align-items:center;gap:12px;padding:12px 24px 12px 18px;
+  border:1px solid rgba(244,240,233,.8);border-radius:12px;background:transparent;
+  text-decoration:none;user-select:none;color:var(--ink);transition:.2s
+}
+.appstore:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(244,240,233,.14)}
+.appstore svg{width:27px;height:27px;flex:none}
+.as-txt{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.as-txt i{font-style:normal;font-size:11px;font-weight:500;letter-spacing:.02em}
+.as-txt b{font-size:20px;font-weight:600;letter-spacing:-.015em}
+
+/* ────────────────────  the mount: a framed position  ──────────────── */
+.mount{
+  margin:0;background:var(--mat);border:1px solid var(--line);
+  border-radius:4px;padding:clamp(16px,2vw,26px);
+  box-shadow:0 40px 90px -34px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4)
+}
+.hero-mount{width:min(470px,100%);margin-inline:auto}
+.board{
+  position:relative;width:100%;aspect-ratio:1;overflow:hidden;
+  display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
+  box-shadow:0 0 0 1px rgba(0,0,0,.5),0 10px 30px -12px rgba(0,0,0,.8);
+  /* the board is a static, self-contained surface: let the engine skip
+     re-layout of the rest of the page while pieces move across it */
+  contain:layout paint style
+}
+/* light falling on the board, painted above the squares but under the
+   pieces so the men stay crisp */
+.board::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(115% 100% at 50% -6%,rgba(255,255,255,.07),transparent 58%),
+    linear-gradient(180deg,transparent 62%,rgba(0,0,0,.10))
+}
+.sq{position:relative}
+.sq.l{background:var(--sq-l)} .sq.d{background:var(--sq-d)}
+.board.green .sq.l{background:var(--gr-l)} .board.green .sq.d{background:var(--gr-d)}
+/* the wash lives on every square at zero opacity, so it fades OUT as well
+   as in — removing the class used to cut it dead */
+.sq::after{
+  content:"";position:absolute;inset:0;background:var(--sq-hl);
+  opacity:0;pointer-events:none
+}
+.board.green .sq::after{background:var(--gr-hl)}
+.sq.hl::after{opacity:1}
+
+.pc{
+  position:absolute;left:0;top:0;width:12.5%;height:12.5%;pointer-events:none;z-index:2;
+  background-size:88% 88%;background-repeat:no-repeat;background-position:center;
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.34));
+  opacity:1
+}
+/* the man in transit rides over everything and casts further */
+
+
+/* the hero demo — a real screen recording of the app */
+.hero-demo{display:flex;justify-content:center}
+.shotframe{margin:0;display:flex;flex-direction:column;align-items:center;width:min(408px,100%)}
+/* the video is the screen alone; the device frame is a transparent PNG laid
+   over it. Geometry is the frame plate's: a 1311×2708 canvas with the
+   1206×2622 screen at (53,43). The video's corners round a little less than
+   the bezel's inner corner, so the bezel hides them and nothing pokes out. */
+.phone{position:relative;width:100%;aspect-ratio:1311/2708}
+.shot{
+  position:absolute;display:block;
+  left:calc(100% * 53 / 1311);top:calc(100% * 43 / 2708);
+  width:calc(100% * 1206 / 1311);height:calc(100% * 2622 / 2708);
+  object-fit:cover;border-radius:13.5% / 6.2%;background:#211E1A
+}
+.phone-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* the museum label */
+.plate{
+  display:grid;gap:3px;padding-top:clamp(14px,1.6vw,20px);margin-top:clamp(14px,1.6vw,20px);
+  border-top:1px solid var(--line-soft)
+}
+.plate-move{
+  font-family:var(--sans);font-size:15px;font-weight:600;color:var(--coral);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em
+}
+.plate-title{font-family:var(--serif);font-size:clamp(19px,2.1vw,23px);line-height:1.15}
+.plate-sub{font-size:12.5px;color:var(--faint);line-height:1.5}
+
+/* ───────────────────────────  arithmetic  ─────────────────────────── */
+.stmt{padding:var(--pad) 0;text-align:center;border-top:1px solid var(--line-soft)}
+.stmt .display{margin-top:20px}
+.stmt .body{max-width:56ch;margin-top:28px}
+
+/* ────────────────────────────  gallery  ───────────────────────────── */
+.gallery{padding:var(--pad) 0;border-top:1px solid var(--line-soft)}
+.gallery .display{margin-top:18px}
+.rail{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px);
+  margin-top:clamp(44px,5vw,68px)
+}
+.rail .mount{min-width:0}
+.rail .plate-title{font-size:clamp(16px,1.5vw,19px)}
+
+@media(max-width:1080px){.rail{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+  .rail{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;
+    margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gut));
+    padding:0 var(--gut) 10px;scrollbar-width:none
+  }
+  .rail::-webkit-scrollbar{display:none}
+  .rail .mount{flex:0 0 min(290px,76%);scroll-snap-align:center}
+}
+
+/* ────────────────────────────  product  ───────────────────────────── */
+.product{padding:var(--pad) 0;border-top:1px solid var(--line-soft)}
+.prod-grid{display:grid;grid-template-columns:1fr;gap:clamp(44px,6vw,86px);align-items:center}
+@media(min-width:900px){.prod-grid{grid-template-columns:1.1fr .9fr}}
+.prod-grid>*{min-width:0}
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:2px}
+.steps li{display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line-soft)}
+.steps li:last-child{border-bottom:1px solid var(--line-soft)}
+.steps .n{
+  flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--coral);font-size:12px;font-weight:600;margin-top:2px
+}
+.steps h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.1}
+.steps p{margin-top:6px;color:var(--muted);font-size:15.5px;line-height:1.6}
+.prod-shot{position:relative;display:flex;justify-content:center}
+.prod-shot::before{
+  content:"";position:absolute;left:50%;top:50%;width:120%;height:80%;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at center,rgba(255,123,77,.18),transparent 66%);
+  filter:blur(48px);pointer-events:none
+}
+.prod-shot .phone{width:min(292px,72%);filter:drop-shadow(0 40px 70px rgba(0,0,0,.85))}
+
+/* ──────────────────────────────  get  ─────────────────────────────── */
+.get{padding:var(--pad) 0;border-top:1px solid var(--line-soft);text-align:center}
+.quote{margin:0 0 clamp(56px,7vw,90px)}
+.quote p{
+  font-family:var(--serif);font-size:clamp(28px,4.2vw,54px);line-height:1.12;
+  letter-spacing:-.012em;color:var(--ink)
+}
+.quote cite{display:block;margin-top:22px;font-style:normal;font-size:13px;color:var(--faint);letter-spacing:.02em}
+.quote cite i{font-style:italic}
+
+.price{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px auto 0;max-width:470px}
+.price-note{margin:14px auto 0;max-width:470px;text-align:center;font-size:12.5px;color:var(--faint);line-height:1.5}
+.plan{
+  position:relative;background:var(--panel);border:1px solid var(--line-soft);
+  border-radius:14px;padding:26px 18px 20px;min-width:0
+}
+.plan.best{border-color:rgba(255,123,77,.38)}
+.plan b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,36px);letter-spacing:0}
+.plan span{display:block;margin-top:3px;color:var(--muted);font-size:13.5px}
+.plan .tag{
+  position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-style:normal;
+  font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--bg);background:var(--coral);padding:3px 10px;border-radius:99px;white-space:nowrap
+}
+
+.faq{margin:52px auto 0;max-width:680px;text-align:left}
+.faq details{border-top:1px solid var(--line-soft)}
+.faq details:last-child{border-bottom:1px solid var(--line-soft)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:19px 44px 19px 0;position:relative;
+  font-size:16.5px;font-weight:500;letter-spacing:-.01em;transition:color .2s
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--coral)}
+.faq summary::after{
+  content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;
+  border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);
+  transform:translateY(-70%) rotate(45deg);transition:transform .25s
+}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(225deg);border-color:var(--coral)}
+.faq p{padding:0 0 20px;color:var(--muted);font-size:15.5px;line-height:1.65}
+
+/* ────────────────────────────  footer  ────────────────────────────── */
+.foot{border-top:1px solid var(--line-soft);padding:clamp(40px,5vw,60px) 0}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;gap:16px 34px}
+.foot-nav{display:flex;gap:24px;margin-left:auto}
+.foot-nav a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}
+.foot-nav a:hover{color:var(--ink)}
+.foot-fine{width:100%;color:var(--faint);font-size:12px;line-height:1.7;max-width:78ch}
+.nb{white-space:nowrap}
+
+/* ────────────────────────────  reveal  ────────────────────────────── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:560px){
+  .price{grid-template-columns:1fr}
+  .rule{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .btn:hover{transform:none}
+}
+
+/* ═══════════  the documents: privacy · terms · support  ═══════════
+   Back matter for the catalogue — the same dark room, read rather than
+   scanned. The serif drops from poster size to heading size, the measure
+   opens to 70ch, and coral stays out of the body entirely: the discipline
+   says coral marks what you earned, and nothing on a legal page is. */
+.doc-wrap{max-width:880px}
+.doc{padding:clamp(112px,13vh,156px) 0 clamp(56px,7vw,92px)}
+.doc h1{font-size:clamp(38px,5.2vw,66px);margin-top:14px}
+.doc-meta{margin-top:18px;color:var(--faint);font-size:13.5px}
+
+/* the set of three, so a document never looks like a stray page */
+.doc-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.doc-nav a{
+  text-decoration:none;font-size:13.5px;font-weight:500;color:var(--muted);
+  padding:7px 15px;border:1px solid var(--line-soft);border-radius:999px;transition:.2s
+}
+.doc-nav a:hover{color:var(--ink);border-color:var(--line)}
+.doc-nav a[aria-current]{color:var(--ink);background:rgba(255,255,255,.05);border-color:var(--line)}
+
+.prose{
+  margin-top:clamp(38px,4.6vw,56px);max-width:70ch;
+  color:var(--muted);font-size:16.5px;line-height:1.72
+}
+.prose>*:first-child{margin-top:0}
+.prose p{margin-top:17px}
+.prose h2{
+  font-family:var(--serif);font-weight:400;color:var(--ink);
+  font-size:clamp(24px,2.5vw,30px);line-height:1.15;letter-spacing:-.01em;
+  margin-top:50px;padding-top:26px;border-top:1px solid var(--line-soft)
+}
+.prose h2+p,.prose h2+ul{margin-top:15px}
+.prose strong{color:var(--ink);font-weight:600}
+.prose ul{margin:17px 0 0;padding-left:19px}
+.prose li{margin-top:9px}
+.prose li::marker{color:var(--faint)}
+.prose a{
+  color:var(--ink);text-decoration:underline;text-decoration-color:var(--faint);
+  text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .2s
+}
+.prose a:hover{text-decoration-color:var(--ink)}
+
+/* the passe-partout again, this time around a paragraph */
+.doc-note{
+  margin-top:clamp(30px,3.6vw,40px);background:var(--mat);
+  border:1px solid var(--line);border-radius:4px;padding:clamp(19px,2.3vw,27px)
+}
+.doc-note p{margin:0}
+
+/* question pages: lead paragraph and comparison tables */
+.prose .lead{font-size:1.12em;color:var(--ink);line-height:1.55}
+.prose .tbl{margin-top:26px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.prose table{width:100%;min-width:560px;border-collapse:collapse;font-size:.93em;line-height:1.45}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+.prose thead th{color:var(--faint);font-weight:500;font-size:.86em;letter-spacing:.02em}
+.prose tbody th{color:var(--ink);font-weight:600;white-space:nowrap}
+.prose .tbl-note{margin-top:12px;color:var(--faint);font-size:.86em}
+.prose .calc{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}
+.prose .calc label{display:flex;flex-direction:column;gap:7px;color:var(--faint);font-size:.86em}
+.prose .calc input{width:120px;padding:11px 13px;font:inherit;font-size:1.25em;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px}
+.prose .calc-out{margin-top:22px;font-size:1.12em;color:var(--ink)}
+
+/* the app icon beside the wordmark */
+.logo{display:inline-flex;align-items:center}
+.logo img{width:28px;height:28px;margin-right:10px;border-radius:23%;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.logo.small img{width:22px;height:22px;margin-right:8px}
+
+/* header: a quiet link beside the button */
+.top-nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,26px)}
+.top-link{color:var(--muted);font-size:14.5px;font-weight:500;text-decoration:none}
+.top-link:hover{color:var(--ink)}
+
+/* hero: the copy sits toward the top of the phone, not at its middle */
+@media(min-width:980px){.hero-grid{align-items:start}.hero-copy{padding-top:clamp(28px,7vh,84px)}}
+
+/* the closing button, larger than the hero's */
+.get .cta.centered{margin-top:38px}
+.appstore.big{padding:17px 30px 17px 26px;gap:15px;border-radius:17px}
+.appstore.big svg{width:36px;height:36px}
+.appstore.big .as-txt i{font-size:13px}
+.appstore.big .as-txt b{font-size:27px}
+
+/* the Climb: phone on the left on wide screens */
+@media(min-width:900px){.prod-grid.flip{grid-template-columns:.9fr 1.1fr}}
+.product.climb .prod-copy .body+.body{margin-top:18px}
